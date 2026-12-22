@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prabhav Nair</title>
+<meta name="claude:search" content="Personal engineering portfolio for a Rutgers CS and EE student. Visitors browse projects filtered by track and read a full case study of a 3D-printed benchtop wind tunnel with CFD images. Dark navy page with very large headline type and a velocity color scale running through it. Resembles a personal website or project showcase.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&family=Red+Hat+Text:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#111d45;--line:#26346a;--ink:#f2f4fb;--mute:#a9b3d6;--a:#3b4fd8;--b:#4fc1c6;--c:#f7e463;--d:#e8452c;--card:#f4f5f8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Red Hat Text",system-ui,sans-serif;margin:0;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.02;margin:0;text-wrap:balance}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.scale{height:6px;background:linear-gradient(90deg,var(--a),var(--b) 35%,var(--c) 68%,var(--d))}
+
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,20,51,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font:900 22px "Red Hat Display",sans-serif;text-decoration:none;letter-spacing:-.02em;margin-right:auto}
+.logo span{color:var(--b)}
+nav a.l{text-decoration:none;font-weight:500;font-size:15px;color:var(--mute);padding:10px 2px}
+nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
+nav a.cta{text-decoration:none;font-weight:700;font-size:15px;border:1.5px solid var(--ink);padding:9px 16px;border-radius:2px}
+@media(max-width:620px){nav a.l.hide{display:none}}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(64px,10.5vw,152px);font-weight:900;letter-spacing:-.045em;line-height:.9}
+.hero .lede{font-size:clamp(19px,1.8vw,23px);line-height:1.45;margin:28px 0 0;max-width:34ch}
+.hero .lede b{color:var(--c);font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin-bottom:26px}
+.meta i{font-style:normal;display:inline-flex;align-items:center;gap:8px}
+.meta i::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--b)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.ghost{background:none;color:var(--ink);border-radius:0;padding:0 2px;border-bottom:2px solid var(--ink);min-height:40px}
+.btn:focus-visible,.chip:focus-visible,a:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.shot{background:var(--card);border-radius:6px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.shot figcaption{background:var(--bg2);color:var(--mute);font-size:13px;padding:10px 14px;border-top:1px solid var(--line)}
+.hero .wrap.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:0;border-top:1px solid var(--line);margin-top:clamp(36px,5vw,64px)}
+.stats div{padding:18px 18px 0 0}
+.stats b{display:block;font:900 clamp(30px,4vw,48px)/1 "Red Hat Display",sans-serif;letter-spacing:-.03em}
+.stats span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* work list */
+.sec-h{font-size:clamp(48px,7vw,96px);font-weight:900;letter-spacing:-.04em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 10px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:700 15px "Red Hat Text",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--bg)}
+.rows{margin-top:30px}
+.row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr) minmax(0,1.3fr);gap:20px 32px;padding:34px 0;border-top:1px solid var(--line);align-items:start;text-decoration:none}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .role{font-size:14px;font-weight:500;color:var(--mute)}
+.row h3{font-size:clamp(34px,4.6vw,60px);font-weight:900;letter-spacing:-.035em}
+.row h3 em{font-style:normal;font-size:.45em;color:var(--b);vertical-align:.6em;margin-left:6px}
+.row p{margin:0;font-size:16px}
+.tags{font-size:13px;color:var(--mute);margin-top:10px!important}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:10px}
+.badge.go{background:var(--b);color:var(--bg)}.badge.wip{background:none;border:1px solid var(--mute);color:var(--mute)}
+a.row:hover h3{color:var(--c)}
+.row.off{display:none}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr);padding:26px 0}}
+
+/* about / contact */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+.about p{max-width:60ch;margin:0 0 16px}
+.tracks{display:grid;gap:10px;margin-top:8px}
+.tracks div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 0;font-weight:500}
+.tracks span{color:var(--mute);font-size:14px;text-align:right}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+.contact{background:var(--c);color:var(--bg)}
+.contact h2{font-size:clamp(48px,8vw,112px);font-weight:900;letter-spacing:-.045em}
+.contact .row2{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:28px;font-size:18px;font-weight:700}
+.contact .btn{background:var(--bg);color:var(--ink)}
+.contact a.t{text-decoration:none;border-bottom:2px solid var(--bg)}
+footer{font-size:13px;color:var(--mute)}
+
+/* case study */
+.back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:700;color:var(--mute)}
+.cs-h{font-size:clamp(52px,8.5vw,120px);font-weight:900;letter-spacing:-.045em;line-height:.92;margin-top:18px}
+.cs-sub{font-size:clamp(19px,1.8vw,23px);max-width:52ch;margin:24px 0 0;color:var(--mute)}
+.tldr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
+.tldr div{background:var(--bg2);padding:20px}
+.tldr h4{margin:0 0 6px;font:700 13px "Red Hat Text",sans-serif;color:var(--b)}
+.tldr p{margin:0;font-size:15px;line-height:1.5}
+@media(max-width:860px){.tldr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.tldr{grid-template-columns:minmax(0,1fr)}}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px}
+.big b{display:block;font:900 clamp(36px,5vw,64px)/1 "Red Hat Display",sans-serif;letter-spacing:-.03em;color:var(--c)}
+.big span{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.big{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ch{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,2fr);gap:20px 48px;border-top:1px solid var(--line);padding-top:36px;margin-top:64px}
+.ch h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.02em}
+.ch .n{font-size:14px;color:var(--mute);margin-bottom:8px;display:block}
+.ch p{margin:0 0 16px;max-width:64ch}
+@media(max-width:760px){.ch{grid-template-columns:minmax(0,1fr)}}
+.spec{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 20px}
+.spec td{border-bottom:1px solid var(--line);padding:11px 12px 11px 0;vertical-align:top}
+.spec td:first-child{color:var(--mute);width:38%}
+.steps{display:grid;gap:10px;margin:8px 0 20px;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start;background:var(--bg2);border:1px solid var(--line);padding:14px 16px;font-size:15px}
+.steps li::before{counter-increment:s;content:counter(s);font:900 22px/1 "Red Hat Display",sans-serif;color:var(--b)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:8px}
+.gal .wide{grid-column:1/-1}
+@media(max-width:700px){.gal{grid-template-columns:minmax(0,1fr)}}
+.fail{display:grid;gap:12px;margin-top:8px}
+.fail div{border-left:4px solid var(--d);background:var(--bg2);padding:14px 18px;font-size:15px}
+.fail b{display:block;font-size:16px;margin-bottom:4px}
+.fail div.fix{border-left-color:var(--b)}
+.ph{border:2px dashed var(--line);border-radius:6px;aspect-ratio:16/9;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:15px;padding:20px;max-width:100%}
+.note{font-size:14px;color:var(--mute)}
+.view[hidden]{display:none}
+</style>
+
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">P<span>N</span></a>
+  <a class="l" href="#work">Work</a>
+  <a class="l hide" href="#wind-tunnel">Wind tunnel</a>
+  <a class="l hide" href="#about">About</a>
+  <a class="cta" href="#contact">Contact</a>
+</div></nav>
+
+<!-- HOME -->
+<main id="home" class="view">
+  <section class="band hero" id="top"><div class="wrap">
+    <div>
+      <div class="meta"><i>Open to summer 2027 internships</i><span>Rutgers, New Brunswick</span></div>
+      <h1>Prabhav<br>Nair</h1>
+      <p class="lede">CS + EE at Rutgers. I design hardware, <b>simulate it</b>, then build it to check the simulation against the real thing.</p>
+      <div class="btns">
+        <a class="btn" href="#wind-tunnel">See the wind tunnel ↗</a>
+        <a class="btn ghost" href="#contact">Email me</a>
+      </div>
+    </div>
+    <figure class="shot" style="margin:0">
+      <img src="img/streamlines.jpg" alt="CFD streamlines flowing through a 3D-printed honeycomb straightener and over a 1:65 scale car inside a benchtop wind tunnel, colored by velocity from blue to red" width="1600" height="900">
+      <figcaption>Streamlines over a 1:65 car in my 114 mm benchtop tunnel. SimScale, 6.4M cells.</figcaption>
+    </figure>
+  </div>
+  <div class="wrap stats">
+    <div><b>CS + EE</b><span>double major, class of 2029</span></div>
+    <div><b>STAR</b><span>CubeSat team, electrical + flight software</span></div>
+    <div><b>5</b><span>projects built or in progress</span></div>
+  </div></section>
+
+  <div class="scale"></div>
+
+  <section class="band" id="work"><div class="wrap">
+    <h2 class="sec-h">Things I'm<br>building.</h2>
+    <div class="chips" role="group" aria-label="Filter projects">
+      <button class="chip" id="f-all" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" id="f-hw" data-f="hw" aria-pressed="false">Hardware</button>
+      <button class="chip" id="f-sw" data-f="sw" aria-pressed="false">Software + ML</button>
+      <button class="chip" id="f-aero" data-f="aero" aria-pressed="false">Aero + CFD</button>
+      <button class="chip" id="f-ee" data-f="ee" aria-pressed="false">EE + embedded</button>
+    </div>
+    <div class="rows" id="rows"></div>
+  </div></section>
+
+  <div class="scale"></div>
+
+  <section class="band about" id="about"><div class="wrap">
+    <div>
+      <h2 class="sec-h" style="font-size:clamp(44px,6vw,80px)">About</h2>
+    </div>
+    <div>
+      <p>I'm a first-year at Rutgers working toward a CS and Electrical Engineering double major. I like projects where software meets something physical: airflow, circuits, flight.</p>
+      <p>Long term I want to work in high-performance engineering, motorsport included. Right now I'm on the STAR CubeSat team and building a reusable rocket with active airbrakes and a steerable parafoil.</p>
+      <div class="tracks">
+        <div>Hardware + aero<span>SolidWorks, SimScale CFD, 3D printing</span></div>
+        <div>EE + embedded<span>ESP32, PWM control, sensors, MATLAB / Simulink</span></div>
+        <div>Software + ML<span>Python, neural surrogates, LLM agents, Java</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band contact" id="contact"><div class="wrap">
+    <h2>Let's talk.</h2>
+    <div class="row2">
+      <span id="em">pnair0708@gmail.com</span>
+      <button class="btn" id="copy" type="button">Copy email</button>
+      <a class="t" href="https://www.linkedin.com/in/prabhavnair">LinkedIn ↗</a>
+    </div>
+  </div></section>
+  <footer class="band" style="padding-block:24px"><div class="wrap">Prabhav Nair · Rutgers University · Built 2026</div></footer>
+</main>
+
+<!-- CASE STUDY -->
+<main id="cs" class="view" hidden>
+  <section class="band"><div class="wrap">
+    <a class="back" href="#work">← All projects</a>
+    <h1 class="cs-h">Benchtop<br>wind tunnel</h1>
+    <p class="cs-sub">A 3D-printed suction tunnel with a honeycomb straightener, an ESP32-controlled fan, and a full CFD model of it with a scale car inside.</p>
+
+    <div class="tldr">
+      <div><h4>Problem</h4><p>Build a desk-sized tunnel cheap enough to print, with flow even enough to see real aerodynamics.</p></div>
+      <div><h4>What I did</h4><p>Designed all parts in SolidWorks, printed them, wrote the fan control, and simulated the whole tunnel in CFD.</p></div>
+      <div><h4>Result</h4><p>CFD shows the straightener works but its jets haven't fully mixed by the time air reaches the model.</p></div>
+      <div><h4>Tools</h4><p>SolidWorks, SimScale (k-ω SST), Python + OpenCascade, ESP32, PLA printing</p></div>
+    </div>
+
+    <div class="big">
+      <div><b>114 mm</b><span>square test section</span></div>
+      <div><b>6.4M</b><span>CFD cells</span></div>
+      <div><b>3.8%</b><span>model blockage</span></div>
+      <div><b>$16.59</b><span>printed parts</span></div>
+    </div>
+
+    <div class="ch"><div><span class="n">Part 1</span><h2>Design</h2></div><div>
+      <p>Suction layout: the fan sits at the exit and pulls air in, so the flow entering the test section isn't churned up by the fan. A honeycomb at the inlet straightens it first.</p>
+      <div class="scroll"><table class="spec"><tbody>
+        <tr><td>Tunnel body</td><td>120 × 120 × 200 mm, 3 mm walls, 114 × 114 mm bore</td></tr>
+        <tr><td>Straightener</td><td>8 × 8 grid of 8 mm square cells, 30 mm deep (L/D 3.75), 113 mm square for a friction fit</td></tr>
+        <tr><td>Fan</td><td>ARCTIC P12 PWM, 120 mm, on a 5 mm plate with a Ø100 mm opening and 105 mm bolt pattern</td></tr>
+        <tr><td>Control</td><td>ESP32 driving the fan's PWM line at 25 kHz; fan powered from 12 V with shared ground</td></tr>
+        <tr><td>Visualization</td><td>Ultrasonic mist modules feeding the inlet</td></tr>
+        <tr><td>Model</td><td>E-12 concept car, shrink-wrapped into a watertight mesh and scaled 1:65 to 75 × 34 × 17 mm</td></tr>
+      </tbody></table></div>
+      <p>I checked every fit before printing. The first straightener was 114 mm, exactly the bore size, so it would never slide in. I dropped it to 113 mm for 0.5 mm clearance per side, and re-centered the fan plate's opening and bolt holes on the 105 mm fan pattern.</p>
+    </div></div>
+
+    <div class="ch"><div><span class="n">Part 2</span><h2>CFD setup</h2></div><div>
+      <ol class="steps">
+        <li>Placed the car in the SolidWorks assembly by coordinates: centered, 1 mm off the floor, nose into the flow.</li>
+        <li>SimScale couldn't extract the air volume from the assembly, so I built it myself in Python with OpenCascade: bore minus straightener, plus the fan opening, minus the car, as one valid solid.</li>
+        <li>Meshed at 6.4M cells with refinement around the car. Atmospheric pressure inlet, 2.3 m/s at the fan opening.</li>
+        <li>Steady incompressible k-ω SST, 1,000 iterations, forces logged on the car.</li>
+      </ol>
+    </div></div>
+
+    <div class="ch"><div><span class="n">Part 3</span><h2>Results</h2></div><div>
+      <div class="gal">
+        <figure class="shot wide" style="margin:0"><img src="img/velocity.jpg" alt="Centerline velocity slice through the tunnel and car" loading="lazy" width="1600" height="900"><figcaption>Velocity on the centerline. Core flow runs about 2 to 2.5 m/s; a slow wake (blue) trails the car.</figcaption></figure>
+        <figure class="shot" style="margin:0"><img src="img/car-pressure.jpg" alt="Surface pressure on the scale car" loading="lazy" width="1600" height="900"><figcaption>Surface pressure: stagnation on the nose (red), suction where flow wraps the front edge (blue).</figcaption></figure>
+        <figure class="shot" style="margin:0"><img src="img/tunnel-pressure.jpg" alt="Pressure on the tunnel walls with the near wall cut away" loading="lazy" width="1600" height="900"><figcaption>Most of the pressure drop happens across the straightener.</figcaption></figure>
+        <figure class="shot wide" style="margin:0"><img src="img/cross-section.jpg" alt="Velocity cross-section showing an eight by eight pattern of jets" loading="lazy" width="1600" height="900"><figcaption>Cross-section 23 mm past the straightener. The 64 cell jets are still distinct, so flow at the model isn't uniform yet.</figcaption></figure>
+        <figure class="shot wide" style="margin:0"><img src="img/forces.jpg" alt="Drag and lift on the car over 1000 iterations" loading="lazy" width="1600" height="720"><figcaption>Drag and lift on the car. Mean drag about 0.30 mN, but it swings by ±0.23 mN.</figcaption></figure>
+      </div>
+    </div></div>
+
+    <div class="ch"><div><span class="n">Part 4</span><h2>What went wrong</h2></div><div>
+      <div class="fail">
+        <div><b>The air volume wouldn't extract.</b>Four failed attempts (gaps, a flush straightener face, bad seed faces). Fixed by generating the fluid solid directly in code.</div>
+        <div><b>The first run stopped at 0%.</b>Inlet and outlet conditions had been remapped onto tiny car faces that the mesher removed. Reassigned them to one face each.</div>
+        <div><b>The force never settled.</b>At this size and speed (Reynolds number around 10,000) the wake sheds vortices, and a steady solver can't capture that. I report the averaged force with its spread and don't claim a drag coefficient.</div>
+        <div class="fix"><b>Design finding.</b>The straightener's jets need more distance to mix. Next version: a longer settling section or a fine screen after the honeycomb.</div>
+      </div>
+    </div></div>
+
+    <div class="ch"><div><span class="n">Part 5</span><h2>Build + next</h2></div><div>
+      <div class="ph">Build photos and the mist test go here, next to the matching CFD view.</div>
+      <p style="margin-top:20px">Parts are printed. Next: assemble, run the mist and photograph it at the same angle as the streamline render, add a pitot tube to measure real airspeed, and compare against CFD.</p>
+    </div></div>
+  </div></section>
+  <div class="scale"></div>
+  <section class="band contact"><div class="wrap">
+    <h2>Questions?</h2>
+    <div class="row2"><span>pnair0708@gmail.com</span><a class="t" href="#work">Back to all projects</a></div>
+  </div></section>
+</main>
+
+<script>
+{
+const P=[
+ {id:'wind-tunnel',name:'Wind tunnel',role:'Designer + builder · 2026',desc:'3D-printed suction tunnel with a honeycomb straightener and ESP32 fan control, modeled in CFD with a 1:65 car inside.',tags:'SolidWorks, SimScale CFD, ESP32, Python',f:['hw','aero','ee'],st:'go'},
+ {name:'Aero surrogate',role:'Solo project · 2026',desc:'Neural network that predicts airfoil lift and drag from NACA parameters, trained on about 30,000 converged XFoil runs, plus an LLM agent that calls it as a tool.',tags:'Python, XFoil, Groq LLM agent, ChromaDB',f:['sw','aero'],st:'wip'},
+ {name:'Reusable rocket',role:'Solo project · through June 2027',desc:'High-power rocket with active airbrakes to hit a target altitude and a GPS-guided parafoil that steers back to the pad.',tags:'Embedded control, GPS, recovery',f:['hw','aero','ee'],st:'wip'},
+ {name:'STAR CubeSat',role:'Electrical + flight software · 2026–',desc:'Member of the Space Technology Association of Rutgers CubeSat team, on the electrical and flight software subteams.',tags:'Satellite electronics, flight software',f:['hw','ee','sw'],st:'wip'},
+ {name:"Parkinson's predictor",role:'Solo project',desc:"Machine learning model for Parkinson's prediction, shipped as a working project.",tags:'Python, machine learning',f:['sw'],st:'wip'},
+ {name:'RUCura',role:'Co-founder · 2026–',desc:'Rutgers-only marketplace for buying and selling secondhand clothing.',tags:'Startup, product',f:['sw'],st:'wip'}
+];
+const rows=document.getElementById('rows');
+rows.innerHTML=P.map(p=>{
+  const tag=p.id?'a':'div',href=p.id?` href="#${p.id}"`:'';
+  const b=p.st==='go'?'<span class="badge go">Full case study</span>':'<span class="badge wip">Case study coming</span>';
+  return `<${tag} class="row"${href} data-f="${p.f.join(' ')}"><div class="role">${p.role}</div><h3>${p.name}${p.id?'<em>↗</em>':''}</h3><div><p>${p.desc}</p><p class="tags">${p.tags}</p>${b}</div></${tag}>`}).join('');
+
+const chips=[...document.querySelectorAll('.chip')];
+chips.forEach(c=>c.addEventListener('click',()=>{
+  chips.forEach(x=>x.setAttribute('aria-pressed',x===c));
+  const f=c.dataset.f;
+  rows.querySelectorAll('.row').forEach(r=>r.classList.toggle('off',f!=='all'&&!r.dataset.f.split(' ').includes(f)));
+}));
+
+const home=document.getElementById('home'),cs=document.getElementById('cs');
+function route(){
+  const h=location.hash.slice(1);
+  const onCs=h==='wind-tunnel';
+  cs.hidden=!onCs;home.hidden=onCs;
+  if(onCs)window.scrollTo(0,0);
+  else if(h){const el=document.getElementById(h);if(el)el.scrollIntoView();}
+}
+window.addEventListener('hashchange',route);route();
+
+const btn=document.getElementById('copy');
+btn.addEventListener('click',async()=>{
+  const t=document.getElementById('em').textContent;
+  try{await navigator.clipboard.writeText(t);btn.textContent='Copied';}
+  catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('em'));const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected, press Ctrl+C';}
+  setTimeout(()=>btn.textContent='Copy email',2500);
+});
+}
+</script>
+
+</body>
+</html>
