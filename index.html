@@ -275,7 +275,7 @@ footer{font-size:13px;color:var(--mute)}
 {
 const P=[
  {id:'wind-tunnel',name:'Wind tunnel',role:'Designer + builder · 2026',desc:'3D-printed suction tunnel with a honeycomb straightener and ESP32 fan control, modeled in CFD with a 1:65 car inside.',tags:'SolidWorks, SimScale CFD, ESP32, Python',f:['hw','aero','ee'],st:'go'},
- {name:'Aero surrogate',role:'Solo project · 2026',desc:'Neural network that predicts airfoil lift and drag from NACA parameters, trained on about 30,000 converged XFoil runs, plus an LLM agent that calls it as a tool.',tags:'Python, XFoil, Groq LLM agent, ChromaDB',f:['sw','aero'],st:'wip'},
+ {name:'Aero surrogate',role:'Solo project · 2026',desc:'Neural network that predicts airfoil lift and drag from NACA parameters, trained on 3,984 converged XFoil runs; CL R² 0.997 on unseen airfoils, plus an LLM agent that calls it as a tool.',tags:'Python, XFoil, Groq LLM agent, ChromaDB',f:['sw','aero'],st:'wip'},
  {name:'Reusable rocket',role:'Solo project · through June 2027',desc:'High-power rocket with active airbrakes to hit a target altitude and a GPS-guided parafoil that steers back to the pad.',tags:'Embedded control, GPS, recovery',f:['hw','aero','ee'],st:'wip'},
  {name:'STAR CubeSat',role:'Electrical + flight software · 2026–',desc:'Member of the Space Technology Association of Rutgers CubeSat team, on the electrical and flight software subteams.',tags:'Satellite electronics, flight software',f:['hw','ee','sw'],st:'wip'},
  {name:"Parkinson's predictor",role:'Solo project',desc:"Machine learning model for Parkinson's prediction, shipped as a working project.",tags:'Python, machine learning',f:['sw'],st:'wip'},
