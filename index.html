@@ -66,7 +66,7 @@ nav a.cta{text-decoration:none;font-weight:700;font-size:15px;border:1.5px solid
 .row p{margin:0;font-size:16px}
 .tags{font-size:13px;color:var(--mute);margin-top:10px!important}
 .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:10px}
-.badge.go{background:var(--b);color:var(--bg)}.badge.wip{background:none;border:1px solid var(--mute);color:var(--mute)}
+.badge.go{background:var(--b);color:var(--bg)}a.badge{text-decoration:none}.badge.wip{background:none;border:1px solid var(--mute);color:var(--mute)}
 a.row:hover h3{color:var(--c)}
 .row.off{display:none}
 @media(max-width:760px){.row{grid-template-columns:minmax(0,1fr);padding:26px 0}}
@@ -124,6 +124,7 @@ footer{font-size:13px;color:var(--mute)}
 
 </head>
 <body>
+
 <nav><div class="wrap">
   <a class="logo" href="#top">P<span>N</span></a>
   <a class="l" href="#work">Work</a>
@@ -192,6 +193,7 @@ footer{font-size:13px;color:var(--mute)}
       <span id="em">pnair0708@gmail.com</span>
       <button class="btn" id="copy" type="button">Copy email</button>
       <a class="t" href="https://www.linkedin.com/in/prabhavnair">LinkedIn ↗</a>
+      <a class="t" href="https://github.com/PrabhavNair">GitHub ↗</a>
     </div>
   </div></section>
   <footer class="band" style="padding-block:24px"><div class="wrap">Prabhav Nair · Rutgers University · Built 2026</div></footer>
@@ -200,7 +202,7 @@ footer{font-size:13px;color:var(--mute)}
 <!-- CASE STUDY -->
 <main id="cs" class="view" hidden>
   <section class="band"><div class="wrap">
-    <a class="back" href="#work">← All projects</a>
+    <a class="back" href="#work">← All projects</a> &nbsp; <a class="back" href="https://github.com/PrabhavNair/benchtop-wind-tunnel" target="_blank" rel="noopener">Code, CAD + CFD on GitHub ↗</a>
     <h1 class="cs-h">Benchtop<br>wind tunnel</h1>
     <p class="cs-sub">A 3D-printed suction tunnel with a honeycomb straightener, an ESP32-controlled fan, and a full CFD model of it with a scale car inside.</p>
 
@@ -274,17 +276,17 @@ footer{font-size:13px;color:var(--mute)}
 <script>
 {
 const P=[
- {id:'wind-tunnel',name:'Wind tunnel',role:'Designer + builder · 2026',desc:'3D-printed suction tunnel with a honeycomb straightener and ESP32 fan control, modeled in CFD with a 1:65 car inside.',tags:'SolidWorks, SimScale CFD, ESP32, Python',f:['hw','aero','ee'],st:'go'},
- {name:'Aero surrogate',role:'Solo project · 2026',desc:'Neural network that predicts airfoil lift and drag from NACA parameters, trained on 3,984 converged XFoil runs; CL R² 0.997 on unseen airfoils, plus an LLM agent that calls it as a tool.',tags:'Python, XFoil, Groq LLM agent, ChromaDB',f:['sw','aero'],st:'wip'},
+ {id:'wind-tunnel',name:'Wind tunnel',role:'Designer + builder · 2026',desc:'3D-printed suction tunnel with a honeycomb straightener and ESP32 fan control, modeled in CFD (6.4M cells) with a 1:65 car inside.',tags:'SolidWorks, SimScale CFD, ESP32, Python',f:['hw','aero','ee'],st:'go'},
+ {name:'Aero surrogate',role:'Solo project · 2026',desc:'Neural network that predicts airfoil lift and drag from NACA parameters, trained on 3,984 converged XFoil runs. On 60 airfoils it never saw: lift R² 0.997, drag R² 0.922. Plus an LLM agent that calls it as a tool.',tags:'Python, PyTorch, XFoil, Groq LLM agent, ChromaDB',f:['sw','aero'],st:'gh',gh:'https://github.com/PrabhavNair/aero-surrogate'},
  {name:'Reusable rocket',role:'Solo project · through June 2027',desc:'High-power rocket with active airbrakes to hit a target altitude and a GPS-guided parafoil that steers back to the pad.',tags:'Embedded control, GPS, recovery',f:['hw','aero','ee'],st:'wip'},
  {name:'STAR CubeSat',role:'Electrical + flight software · 2026–',desc:'Member of the Space Technology Association of Rutgers CubeSat team, on the electrical and flight software subteams.',tags:'Satellite electronics, flight software',f:['hw','ee','sw'],st:'wip'},
- {name:"Parkinson's predictor",role:'Solo project',desc:"Machine learning model for Parkinson's prediction, shipped as a working project.",tags:'Python, machine learning',f:['sw'],st:'wip'},
+ {name:"Parkinson's predictor",role:'Solo project',desc:"Forecasts a patient's next UPDRS Part I score from clinical visit history. I found and fixed target and patient leakage in my first version: honest R² 0.64 on 50 held-out patients, beating a carry-forward baseline.",tags:'Python, scikit-learn, Streamlit',f:['sw'],st:'gh',gh:'https://github.com/PrabhavNair/Parkingsons_UPDRS1_Forecast'},
  {name:'RUCura',role:'Co-founder · 2026–',desc:'Rutgers-only marketplace for buying and selling secondhand clothing.',tags:'Startup, product',f:['sw'],st:'wip'}
 ];
 const rows=document.getElementById('rows');
 rows.innerHTML=P.map(p=>{
   const tag=p.id?'a':'div',href=p.id?` href="#${p.id}"`:'';
-  const b=p.st==='go'?'<span class="badge go">Full case study</span>':'<span class="badge wip">Case study coming</span>';
+  const b=p.st==='go'?'<span class="badge go">Full case study</span>':p.st==='gh'?`<a class="badge go" href="${p.gh}" target="_blank" rel="noopener">Code + results on GitHub ↗</a>`:'<span class="badge wip">In progress</span>';
   return `<${tag} class="row"${href} data-f="${p.f.join(' ')}"><div class="role">${p.role}</div><h3>${p.name}${p.id?'<em>↗</em>':''}</h3><div><p>${p.desc}</p><p class="tags">${p.tags}</p>${b}</div></${tag}>`}).join('');
 
 const chips=[...document.querySelectorAll('.chip')];
@@ -313,6 +315,5 @@ btn.addEventListener('click',async()=>{
 });
 }
 </script>
-
 </body>
 </html>
