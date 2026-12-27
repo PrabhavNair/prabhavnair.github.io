@@ -87,6 +87,9 @@ footer{font-size:13px;color:var(--mute)}
 
 /* case study */
 .back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:700;color:var(--mute)}
+.cs-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.cs-top .cs-h{font-size:clamp(52px,6.4vw,100px)}
+@media(max-width:860px){.cs-top{grid-template-columns:minmax(0,1fr)}}
 .cs-h{font-size:clamp(52px,8.5vw,120px);font-weight:900;letter-spacing:-.045em;line-height:.92;margin-top:18px}
 .cs-sub{font-size:clamp(19px,1.8vw,23px);max-width:52ch;margin:24px 0 0;color:var(--mute)}
 .tldr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
@@ -204,8 +207,12 @@ footer{font-size:13px;color:var(--mute)}
 <main id="cs" class="view" hidden>
   <section class="band"><div class="wrap">
     <a class="back" href="#work">← All projects</a> &nbsp; <a class="back" href="https://github.com/PrabhavNair/benchtop-wind-tunnel" target="_blank" rel="noopener">Code, CAD + CFD on GitHub ↗</a>
+    <div class="cs-top"><div>
     <h1 class="cs-h">Benchtop<br>wind tunnel</h1>
     <p class="cs-sub">A 3D-printed suction tunnel with a honeycomb straightener, an ESP32-controlled fan, and a full CFD model of it with a scale car inside.</p>
+    </div>
+    <figure class="shot" style="margin:18px 0 0"><img src="img/streamlines-side.jpg" alt="CFD streamlines through the honeycomb straightener and over the 1:65 scale car, colored by velocity" width="1920" height="1080"><figcaption>Streamlines through the straightener and over the car, 0 to 3 m/s.</figcaption></figure>
+    </div>
 
     <div class="tldr">
       <div><h4>Problem</h4><p>Build a desk-sized tunnel cheap enough to print, with flow even enough to see real aerodynamics.</p></div>
