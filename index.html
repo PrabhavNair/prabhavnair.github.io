@@ -227,11 +227,13 @@ footer{font-size:13px;color:var(--mute)}
         <tr><td>Tunnel body</td><td>120 × 120 × 200 mm, 3 mm walls, 114 × 114 mm bore</td></tr>
         <tr><td>Straightener</td><td>8 × 8 grid of 8 mm square cells, 30 mm deep (L/D 3.75), 113 mm square for a friction fit</td></tr>
         <tr><td>Fan</td><td>ARCTIC P12 PWM, 120 mm, on a 5 mm plate with a Ø100 mm opening and 105 mm bolt pattern</td></tr>
-        <tr><td>Control</td><td>ESP32 driving the fan's PWM line at 25 kHz; fan powered from 12 V with shared ground</td></tr>
+        <tr><td>Control</td><td>ESP32 driving the fan's PWM line at 25 kHz through a 2N3904 transistor, with tach feedback; fan on its own 12 V supply, shared ground</td></tr>
+        <tr><td>Airspeed</td><td>Sensirion SDP810 (±125 Pa) on a pitot-static tube, read over I2C</td></tr>
         <tr><td>Visualization</td><td>Ultrasonic mist modules feeding the inlet</td></tr>
         <tr><td>Model</td><td>E-12 concept car, shrink-wrapped into a watertight mesh and scaled 1:65 to 75 × 34 × 17 mm</td></tr>
       </tbody></table></div>
       <p>I checked every fit before printing. The first straightener was 114 mm, exactly the bore size, so it would never slide in. I dropped it to 113 mm for 0.5 mm clearance per side, and re-centered the fan plate's opening and bolt holes on the 105 mm fan pattern.</p>
+      <figure class="shot" style="margin:24px 0 0"><img src="img/wiring_schematic.png" alt="Wiring schematic: ESP32, fan with 2N3904 PWM driver, 12 V barrel jack, tach pull-up, SDP810 pressure sensor with I2C pull-ups" loading="lazy" width="1245" height="636"><figcaption>Wiring schematic. The transistor keeps the fan's PWM pull-up away from the ESP32's 3.3 V pin.</figcaption></figure>
     </div></div>
 
     <div class="ch"><div><span class="n">Part 2</span><h2>CFD setup</h2></div><div>
@@ -264,7 +266,7 @@ footer{font-size:13px;color:var(--mute)}
 
     <div class="ch"><div><span class="n">Part 5</span><h2>Build + next</h2></div><div>
       <div class="ph">Build photos and the mist test go here, next to the matching CFD view.</div>
-      <p style="margin-top:20px">Parts are printed. Next: assemble, run the mist and photograph it at the same angle as the streamline render, add a pitot tube to measure real airspeed, and compare against CFD.</p>
+      <p style="margin-top:20px">The tunnel is assembled. Next: cut a viewing window into the side wall, run the mist and photograph it at the same angle as the streamline render, then add the transistor driver and the SDP810 pitot sensor. From the fan curve I expect 1.4 to 1.7 m/s, below the 2.3 m/s the CFD assumed; the measurement will settle it.</p>
     </div></div>
   </div></section>
   <div class="scale"></div>
